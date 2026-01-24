@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
+    <meta name="description" content="UTHM Pagoh Campus-Based Student Freelancer & Runner Platform" />
+    <title>SiswaJob - UTHM Pagoh Freelancer & Runner Platform</title>
+  </head>
+  <body>
+    <div id="root">
+      <!-- Fallback content if React doesn't load -->
+      <div style="padding: 50px; text-align: center; font-family: Arial;">
+        <h1 style="color: #2563eb;">SiswaJob</h1>
+        <p>Loading application...</p>
+        <p style="color: #666; font-size: 12px;">If this message persists, check the browser console for errors.</p>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+    <script>
+      // Fallback: Show error if React doesn't load within 5 seconds
+      setTimeout(function() {
+        var root = document.getElementById('root');
+        if (root && root.children.length === 1 && root.children[0].tagName === 'DIV' && root.children[0].textContent.includes('Loading application')) {
+          root.innerHTML = '<div style="padding: 50px; text-align: center; color: red;"><h1>Error Loading App</h1><p>Please check the browser console (F12) for errors.</p></div>';
+        }
+      }, 5000);
+    </script>
+  </body>
+</html>
