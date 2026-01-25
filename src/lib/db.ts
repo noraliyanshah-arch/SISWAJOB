@@ -22,7 +22,7 @@ export const profileQueries = {
   update: async (id: string, updates: Partial<Profile>): Promise<Profile | null> => {
     const { data, error } = await supabase
       .from('profiles')
-      .update(updates)
+      .update(updates as any)
       .eq('id', id)
       .select()
       .single()
@@ -144,7 +144,7 @@ export const serviceQueries = {
   create: async (service: Omit<Service, 'id' | 'created_at' | 'updated_at'>): Promise<Service | null> => {
     const { data, error } = await supabase
       .from('services')
-      .insert(service)
+      .insert(service as any)
       .select(`
         *,
         runner:profiles!services_runner_id_fkey(*)
