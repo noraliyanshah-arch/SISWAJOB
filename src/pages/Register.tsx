@@ -119,6 +119,7 @@ export default function Register() {
             // Update profile with complete information
             const { error: updateError } = await supabase
               .from('profiles')
+              // @ts-expect-error - Database type mismatch with Supabase inferred types
               .update({
                 full_name: formData.fullName,
                 matric_number: formData.matricNumber,
@@ -126,7 +127,7 @@ export default function Register() {
                 email: formData.email,
                 role: formData.role,
                 verification_status: formData.role === 'runner' ? 'pending' : 'verified',
-              } as any)
+              })
               .eq('id', data.user.id)
 
             if (updateError) {

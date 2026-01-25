@@ -22,7 +22,8 @@ export const profileQueries = {
   update: async (id: string, updates: Partial<Profile>): Promise<Profile | null> => {
     const { data, error } = await supabase
       .from('profiles')
-      .update(updates as any)
+      // @ts-expect-error - Database type mismatch with Supabase inferred types
+      .update(updates)
       .eq('id', id)
       .select()
       .single()
@@ -144,7 +145,8 @@ export const serviceQueries = {
   create: async (service: Omit<Service, 'id' | 'created_at' | 'updated_at'>): Promise<Service | null> => {
     const { data, error } = await supabase
       .from('services')
-      .insert(service as any)
+      // @ts-expect-error - Database type mismatch with Supabase inferred types
+      .insert(service)
       .select(`
         *,
         runner:profiles!services_runner_id_fkey(*)
@@ -162,7 +164,8 @@ export const serviceQueries = {
   update: async (id: string, updates: Partial<Service>): Promise<Service | null> => {
     const { data, error } = await supabase
       .from('services')
-      .update(updates as any)
+      // @ts-expect-error - Database type mismatch with Supabase inferred types
+      .update(updates)
       .eq('id', id)
       .select(`
         *,
@@ -279,7 +282,8 @@ export const orderQueries = {
   create: async (order: Omit<Order, 'id' | 'created_at' | 'accepted_at' | 'completed_at'>): Promise<Order | null> => {
     const { data, error } = await supabase
       .from('orders')
-      .insert(order as any)
+      // @ts-expect-error - Database type mismatch with Supabase inferred types
+      .insert(order)
       .select(`
         *,
         customer:profiles!orders_customer_id_fkey(*),
@@ -299,7 +303,8 @@ export const orderQueries = {
   update: async (id: string, updates: Partial<Order>): Promise<Order | null> => {
     const { data, error } = await supabase
       .from('orders')
-      .update(updates as any)
+      // @ts-expect-error - Database type mismatch with Supabase inferred types
+      .update(updates)
       .eq('id', id)
       .select(`
         *,
@@ -358,7 +363,8 @@ export const disputeQueries = {
   create: async (dispute: Omit<Dispute, 'id' | 'created_at' | 'resolved_at'>): Promise<Dispute | null> => {
     const { data, error } = await supabase
       .from('disputes')
-      .insert(dispute as any)
+      // @ts-expect-error - Database type mismatch with Supabase inferred types
+      .insert(dispute)
       .select(`
         *,
         order:orders(*)
@@ -376,7 +382,8 @@ export const disputeQueries = {
   update: async (id: string, updates: Partial<Dispute>): Promise<Dispute | null> => {
     const { data, error } = await supabase
       .from('disputes')
-      .update(updates as any)
+      // @ts-expect-error - Database type mismatch with Supabase inferred types
+      .update(updates)
       .eq('id', id)
       .select(`
         *,
@@ -433,7 +440,8 @@ export const reviewQueries = {
   create: async (review: Omit<Review, 'id' | 'created_at'>): Promise<Review | null> => {
     const { data, error } = await supabase
       .from('reviews')
-      .insert(review as any)
+      // @ts-expect-error - Database type mismatch with Supabase inferred types
+      .insert(review)
       .select(`
         *,
         reviewer:profiles!reviews_reviewer_id_fkey(*),
