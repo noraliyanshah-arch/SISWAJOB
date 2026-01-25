@@ -162,7 +162,7 @@ export const serviceQueries = {
   update: async (id: string, updates: Partial<Service>): Promise<Service | null> => {
     const { data, error } = await supabase
       .from('services')
-      .update(updates)
+      .update(updates as any)
       .eq('id', id)
       .select(`
         *,
@@ -279,7 +279,7 @@ export const orderQueries = {
   create: async (order: Omit<Order, 'id' | 'created_at' | 'accepted_at' | 'completed_at'>): Promise<Order | null> => {
     const { data, error } = await supabase
       .from('orders')
-      .insert(order)
+      .insert(order as any)
       .select(`
         *,
         customer:profiles!orders_customer_id_fkey(*),
@@ -299,7 +299,7 @@ export const orderQueries = {
   update: async (id: string, updates: Partial<Order>): Promise<Order | null> => {
     const { data, error } = await supabase
       .from('orders')
-      .update(updates)
+      .update(updates as any)
       .eq('id', id)
       .select(`
         *,
@@ -358,7 +358,7 @@ export const disputeQueries = {
   create: async (dispute: Omit<Dispute, 'id' | 'created_at' | 'resolved_at'>): Promise<Dispute | null> => {
     const { data, error } = await supabase
       .from('disputes')
-      .insert(dispute)
+      .insert(dispute as any)
       .select(`
         *,
         order:orders(*)
@@ -376,7 +376,7 @@ export const disputeQueries = {
   update: async (id: string, updates: Partial<Dispute>): Promise<Dispute | null> => {
     const { data, error } = await supabase
       .from('disputes')
-      .update(updates)
+      .update(updates as any)
       .eq('id', id)
       .select(`
         *,
@@ -424,15 +424,16 @@ export const reviewQueries = {
       return 0
     }
     
-    const sum = data.reduce((acc, review) => acc + review.rating, 0)
-    return sum / data.length
+    const reviews = data as { rating: number }[]
+    const sum = reviews.reduce((acc, review) => acc + review.rating, 0)
+    return sum / reviews.length
   },
 
   // Create review
   create: async (review: Omit<Review, 'id' | 'created_at'>): Promise<Review | null> => {
     const { data, error } = await supabase
       .from('reviews')
-      .insert(review)
+      .insert(review as any)
       .select(`
         *,
         reviewer:profiles!reviews_reviewer_id_fkey(*),

@@ -126,7 +126,7 @@ export default function Register() {
                 email: formData.email,
                 role: formData.role,
                 verification_status: formData.role === 'runner' ? 'pending' : 'verified',
-              })
+              } as any)
               .eq('id', data.user.id)
 
             if (updateError) {
